@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page {size:A4; margin:20mm 18mm 22mm}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;color:#202d43;font-size:10.5pt;line-height:1.45}
+h1{font-size:25pt;line-height:1.2;color:#18376a;border-bottom:3px solid #315bd6;padding-bottom:10px}
+h2{font-size:15pt;color:#315bd6;margin:17px 0 5px;break-after:avoid}
+p,li{orphans:3;widows:3} p{margin:5px 0 9px}
+table{border-collapse:collapse;width:100%;font-size:9.5pt}
+th,td{border:1px solid #d4deeb;text-align:left;padding:6px;vertical-align:top}
+th{background:#edf2ff} tr{break-inside:avoid}
+a{color:#315bd6;overflow-wrap:anywhere}
+.label{font-size:9pt;font-weight:bold;letter-spacing:1.5px;color:#315bd6}
+</style></head><body><div class="label">CODEPULSE · PLANNING DRAFT</div><h1>BriefReady — Round 1 plan</h1>
+<h2>Problem and evidence</h2>
+<p>Freelancers and small teams receive project requests through chat or email. A phrase such as “Build a modern website quickly” leaves pages, behavior, content ownership and the deadline unresolved. A builder who guesses can deliver something the client did not intend.</p>
+<p>The organizer’s <a href="https://docs.google.com/document/d/1eaj1BcBkqxv03VBtTcBCkiPiOsy82leh/edit">problem statement</a> identifies these gaps and gives the example above. This is the evidence available for the plan. No interviews or survey results are claimed. Before the next round, ask several freelancers to review anonymized requests and record whether the generated questions capture the decisions they actually need.</p>
+<h2>Users and setting</h2>
+<p>The primary user is a freelancer or small-team project lead reviewing a request before estimating work. The client receives a short set of questions and can clarify the scope. A project manager can use the resulting checklist to coordinate delivery.</p>
+<h2>Proposed solution</h2>
+<p>BriefReady accepts one pasted request and produces an evidence-linked review. It separates explicit statements from uncertain wording and missing decisions. The user edits the draft, checks the deliverables and copies questions to the client. The tool avoids filling gaps with invented facts.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Paste the original request.</li>
+<li>Review the extracted findings and their source excerpts.</li>
+<li>Correct labels and inspect missing decisions.</li>
+<li>Edit the brief and checklist.</li>
+<li>Select and copy the highest-priority client questions.</li>
+<li>Copy or download the brief after human review.</li>
+</ol>
+<h2>Features and scope</h2>
+<ul>
+<li>One text input with a loadable example.</li>
+<li>Confirmed, Unclear and Missing findings with source excerpts.</li>
+<li>Review areas for deliverables, features, constraints, timeline, content, responsibilities and acceptance.</li>
+<li>Editable brief and deliverables checklist.</li>
+<li>Editable client questions and text export.</li>
+<li>Responsive layout and keyboard-accessible controls.</li>
+</ul>
+<p>The first version is a single-user browser workspace. Accounts, collaborative editing and external integrations are outside the initial scope.</p>
+<h2>Technical plan</h2>
+<p>Use HTML, CSS and JavaScript for a lightweight static application. A deterministic review engine matches requirement categories and uncertainty phrases. Source offsets allow the interface to highlight evidence. Browser memory holds the working draft. Node’s test runner checks the engine and Playwright checks desktop and mobile workflows. No external model, dataset or paid API is required.</p>
+<p>The main challenge is distinguishing an explicit statement from a vague or tentative one. Keep original excerpts, use conservative rules, mark missing information and let a person correct the output. Rule coverage will need to expand through real examples.</p>
+<h2>Three proposed improvements</h2>
+<ol>
+<li>Evidence traceability with source highlighting and editable finding labels.</li>
+<li>An editable draft and checklist with copy and text download.</li>
+<li>Prioritized, editable client questions that can be copied separately.</li>
+</ol>
+<p>These are proposed milestones. If a different set was submitted in Round 1, use that actual set when reporting Round 2 progress.</p>
+<h2>Responsible design</h2>
+<p>Keep requests in browser memory for the initial version. Avoid collecting client data automatically. Make uncertainty visible and require the user to review generated content. Use labeled controls, keyboard navigation, visible focus and responsive layouts. Test with anonymized material and gather feedback on accessibility and wording.</p>
+<h2>Development plan</h2>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Planned work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 — Plan</td>
+<td>Confirm scope, users, evidence, proposed workflow and responsibilities. Record actual team details.</td>
+</tr>
+<tr>
+<td>2 — Build</td>
+<td>Implement input, evidence review, editable brief, checklist and questions. Run engine and browser tests. Record actual contributions.</td>
+</tr>
+<tr>
+<td>3 — Finish</td>
+<td>Address feedback, test edge cases, refine accessibility and documentation, and present the final product and limitations.</td>
+</tr>
+</tbody>
+</table>
+<h2>Expected impact</h2>
+<p>The intended benefit is fewer assumptions during scoping and a faster path to a shared understanding. Validate this by measuring clarification coverage and time to prepare a brief with consenting users. No measured impact is claimed yet.</p>
+<h2>Prototype verification</h2>
+<p>The current prototype passes 76 automated engine tests and desktop and mobile browser workflow checks. The portable HTML also passes a local browser check. The engine matched 70 of 70 labeled examples and 28 of 28 challenge examples. These synthetic examples were developed alongside the rules and do not measure accuracy on unseen client requests. Independent user validation remains planned.</p>
+<h2>Future scope</h2>
+<p>Evaluate broader language coverage, optional collaborative review and a history of approved revisions after validating the core workflow. Each addition should be tested with real user feedback.</p>
+<h2>Team and participant details</h2>
+<p>Complete these fields with the actual participants before submission.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Actual information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Team name</td>
+<td>To be confirmed</td>
+</tr>
+<tr>
+<td>Participant full names</td>
+<td>To be confirmed</td>
+</tr>
+<tr>
+<td>Individual roles</td>
+<td>To be confirmed</td>
+</tr>
+<tr>
+<td>Individual contributions</td>
+<td>To be confirmed</td>
+</tr>
+<tr>
+<td>Submission links</td>
+<td>To be confirmed</td>
+</tr>
+</tbody>
+</table>
+<h2>Attribution and evidence</h2>
+<p>An AI coding assistant contributed to this prototype, tests and documentation. The organizer’s brief is the source of the problem description. No external model, dataset or paid service is used by the application. Record any additional tools, templates or reused code actually used by the team.</p></body></html>

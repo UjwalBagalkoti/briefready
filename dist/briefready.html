@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>BriefReady | Project intake workspace</title>
+  <style>
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #19233a;
+  background: #f4f6fa;
+  font-synthesis: none;
+  --ink: #19233a;
+  --muted: #647088;
+  --line: #dce2ed;
+  --blue: #315bd6;
+  --blue-dark: #2449bc;
+  --surface: #fff;
+  --green: #176b52;
+  --amber: #895318;
+  --slate: #566178;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, textarea, input, select { font: inherit; }
+button, select, input[type="checkbox"] { cursor: pointer; }
+button { border: 0; }
+button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #8da9ff; outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+[hidden] { display: none !important; }
+.topbar { background: #fff; border-bottom: 1px solid var(--line); }
+.top-inner { max-width: 1380px; margin: auto; height: 68px; padding: 0 42px; display: flex; align-items: center; gap: 18px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 750; font-size: 23px; letter-spacing: -1px; }
+.brand-mark { width: 37px; height: 37px; display: grid; place-items: center; color: white; background: var(--blue); border-radius: 11px; }
+.brand-mark svg { width: 30px; height: 30px; }
+.top-divider { height: 25px; width: 1px; background: var(--line); }
+.workspace-label { color: var(--muted); font-size: 14px; }
+.quiet-button { margin-left: auto; color: var(--ink); border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 9px 14px; font-weight: 650; font-size: 14px; }
+.quiet-button span { font-size: 18px; vertical-align: -1px; }
+.shell { max-width: 1380px; margin: auto; padding: 37px 42px 20px; }
+.intro { margin-bottom: 27px; }
+.eyebrow, .kicker { font-size: 10px; font-weight: 750; letter-spacing: 1.7px; color: var(--muted); }
+.eyebrow { display: flex; align-items: center; gap: 9px; color: var(--blue); }
+.eyebrow-line { width: 23px; height: 3px; border-radius: 4px; background: var(--blue); }
+h1 { font-size: clamp(32px, 4vw, 51px); letter-spacing: -2.8px; line-height: 1.08; margin: 10px 0 8px; font-weight: 740; }
+.intro p { color: var(--muted); margin: 0; font-size: 17px; line-height: 1.5; }
+.workspace { display: grid; grid-template-columns: minmax(300px, .83fr) minmax(440px, 1.37fr); gap: 21px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 23px; box-shadow: 0 3px 12px rgba(28, 42, 77, .045); min-width: 0; }
+.source-panel { position: sticky; top: 16px; }
+.panel-heading { display: flex; align-items: center; gap: 12px; }
+.step-icon { height: 43px; width: 43px; display: grid; place-items: center; border-radius: 12px; background: #eaf0ff; color: var(--blue); font-size: 16px; font-weight: 750; }
+.kicker { letter-spacing: 1.3px; font-size: 10px; }
+h2 { font-size: 24px; letter-spacing: -.8px; margin: 2px 0 0; line-height: 1.2; }
+.muted { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.source-panel > .muted { margin: 20px 0 10px; }
+textarea, input[type="text"], select { border: 1px solid var(--line); color: var(--ink); background: #fff; border-radius: 9px; }
+textarea { resize: vertical; line-height: 1.55; padding: 13px 14px; width: 100%; }
+#request { min-height: 236px; background: #f9faff; font-size: 15px; display: block; }
+.input-meta { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 12px; margin: 7px 1px 15px; }
+.text-button { padding: 2px 0; color: var(--blue); background: none; font-weight: 650; }
+.source-actions, .dialog-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+.primary, .secondary { border-radius: 9px; padding: 11px 16px; font-weight: 680; font-size: 14px; }
+.primary { color: #fff; background: var(--blue); }
+.primary:hover { background: var(--blue-dark); }
+.secondary { color: var(--ink); background: #fff; border: 1px solid var(--line); }
+.secondary:hover, .quiet-button:hover { background: #f2f5ff; }
+.source-actions .primary { flex: 1; }
+.privacy { border-top: 1px solid var(--line); margin: 19px 0 0; padding-top: 13px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.privacy span { color: var(--green); }
+.source-preview { margin-top: 16px; border-radius: 10px; padding: 13px; background: #eff4ff; }
+blockquote { margin: 6px 0 0; line-height: 1.5; font-size: 14px; overflow-wrap: anywhere; }
+.review-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.compact { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 20px 0 15px; }
+.stat { border: 1px solid; border-radius: 11px; padding: 10px 12px; display: flex; flex-direction: column; gap: 1px; }
+.stat strong { font-size: 23px; letter-spacing: -1px; line-height: 1.2; }
+.stat span { font-size: 12px; font-weight: 650; }
+.confirmed { color: var(--green); background: #eaf7f0; border-color: #cde9d9; }
+.unclear { color: var(--amber); background: #fff5e4; border-color: #f2dfb9; }
+.missing { color: var(--slate); background: #f0f2f7; border-color: #dce1eb; }
+.tabs { display: flex; gap: 3px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs button { flex: 1; padding: 11px 7px; background: transparent; color: var(--muted); border-bottom: 3px solid transparent; font-size: 14px; font-weight: 650; }
+.tabs button[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--blue); }
+#content { padding-top: 15px; }
+.content-note { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 0 0 12px; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 13px; }
+.filter { background: #fff; color: var(--muted); border: 1px solid var(--line); padding: 5px 10px; border-radius: 18px; font-size: 12px; font-weight: 650; }
+.filter[aria-pressed="true"] { color: var(--blue); background: #edf2ff; border-color: #b9c9ff; }
+.finding { border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; margin-bottom: 9px; }
+.finding-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.finding-title { font-size: 15px; font-weight: 700; }
+.finding-value { font-size: 13px; color: var(--green); font-weight: 650; margin: 7px 0 0; overflow-wrap: anywhere; }
+.badge { font-size: 11px; font-weight: 700; border-radius: 20px; padding: 4px 9px; border: 1px solid; }
+.quote { color: #35415a; font-size: 14px; line-height: 1.45; margin: 7px 0; overflow-wrap: anywhere; }
+.finding-note { font-size: 12px; color: var(--muted); margin: 5px 0; line-height: 1.4; }
+.finding-actions { display: flex; gap: 8px; align-items: center; margin-top: 7px; flex-wrap: wrap; }
+.finding-actions select { font-size: 12px; padding: 4px 7px; }
+.finding-actions button { font-size: 12px; }
+.field { margin-bottom: 13px; }
+.field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.field textarea { min-height: 64px; font-size: 14px; }
+.item-row { display: flex; align-items: flex-start; gap: 9px; border-bottom: 1px solid var(--line); padding: 11px 0; }
+.item-row input { margin-top: 5px; accent-color: var(--blue); }
+.item-row textarea { min-height: 54px; font-size: 14px; flex: 1; }
+.item-row span { font-size: 14px; line-height: 1.5; }
+.item-row .text-button { margin-top: 4px; }
+.empty { color: var(--muted); padding: 20px 0; font-size: 14px; }
+footer { color: var(--muted); font-size: 12px; text-align: center; padding: 23px 0 2px; }
+footer span { color: var(--blue); padding: 0 3px; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); color: white; background: #202c43; border-radius: 10px; padding: 11px 17px; font-size: 14px; z-index: 4; box-shadow: 0 4px 15px #0002; }
+dialog { border: 1px solid var(--line); border-radius: 16px; padding: 22px; color: var(--ink); max-width: min(410px, 90vw); }
+dialog::backdrop { background: #19233a70; }
+dialog p { color: var(--muted); line-height: 1.5; }
+.dialog-actions { justify-content: flex-end; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 850px) {
+  .workspace { grid-template-columns: 1fr; }
+  .source-panel { position: static; }
+  .shell { padding: 27px 20px 16px; }
+  .top-inner { padding: 0 20px; }
+}
+@media (max-width: 480px) {
+  .top-inner { height: 59px; gap: 8px; padding: 0 12px; }
+  .workspace-label, .top-divider { display: none; }
+  .shell { padding: 23px 12px 12px; }
+  .panel { padding: 15px; border-radius: 13px; }
+  h1 { letter-spacing: -1.7px; }
+  h2 { font-size: 21px; }
+  .summary { gap: 5px; }
+  .stat { padding: 8px; }
+  .stat span, .tabs button { font-size: 12px; }
+  .source-actions .primary { flex: auto; }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="BriefReady home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 7h11l5 5v13H8z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 7v6h5M12 17l2.4 2.4 5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>BriefReady</span>
+      </a>
+      <span class="top-divider"></span><span class="workspace-label">Project intake</span>
+      <button class="quiet-button" id="newRequest" type="button"><span aria-hidden="true">＋</span> New request</button>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> INTAKE WORKSPACE</div>
+      <h1>From request to ready brief.</h1>
+      <p>Separate what the client said from what still needs a decision.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel source-panel" aria-labelledby="sourceTitle">
+        <div class="panel-heading">
+          <div class="step-icon" aria-hidden="true">01</div>
+          <div><div class="kicker">INPUT</div><h2 id="sourceTitle">Original request</h2></div>
+        </div>
+        <p class="muted">Paste the client’s message in their own words.</p>
+        <label class="sr-only" for="request">Client project request</label>
+        <textarea id="request" maxlength="20000" spellcheck="true"></textarea>
+        <div class="input-meta"><span id="count">0 characters</span><button id="clear" class="text-button" type="button">Clear</button></div>
+        <div class="source-actions">
+          <button class="primary" id="analyze" type="button">Review request <span aria-hidden="true">→</span></button>
+          <button class="secondary" id="example" type="button">Load example</button>
+        </div>
+        <p class="privacy"><span aria-hidden="true">◉</span> Your request stays in this browser session.</p>
+        <div class="source-preview" id="preview" hidden>
+          <div class="kicker">SOURCE EXCERPT</div>
+          <blockquote id="excerpt"></blockquote>
+        </div>
+      </section>
+      <section class="panel review-panel" aria-labelledby="reviewTitle">
+        <div class="review-heading">
+          <div class="panel-heading"><div class="step-icon" aria-hidden="true">02</div><div><div class="kicker">OUTPUT</div><h2 id="reviewTitle">Brief review</h2></div></div>
+          <button class="secondary compact" id="copy" type="button">Copy brief</button>
+        </div>
+        <div id="summary" class="summary" aria-label="Review summary"></div>
+        <div class="tabs" role="tablist" aria-label="Review sections">
+          <button role="tab" id="tab-findings" aria-controls="content" data-tab="findings" aria-selected="true">Findings</button>
+          <button role="tab" id="tab-brief" aria-controls="content" data-tab="brief" aria-selected="false">Brief</button>
+          <button role="tab" id="tab-checklist" aria-controls="content" data-tab="checklist" aria-selected="false">Checklist</button>
+          <button role="tab" id="tab-questions" aria-controls="content" data-tab="questions" aria-selected="false">Questions</button>
+        </div>
+        <div id="content" role="tabpanel" aria-labelledby="tab-findings"></div>
+      </section>
+    </div>
+    <footer>BriefReady <span>·</span> Evidence-first project intake</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="confirmDialog">
+    <h2>Replace current review?</h2>
+    <p>Your edits will be replaced by the new review.</p>
+    <div class="dialog-actions"><button class="secondary" id="keep" type="button">Cancel</button><button class="primary" id="replace" type="button">Replace review</button></div>
+  </dialog>
+  <script>
+// Deterministic, evidence-based review. No external services are called.
+const FIELDS = [
+  { id: 'deliverables', label: 'Deliverables', pattern: /\b(website|web app|app|application|dashboard|landing page|portal|prototype|report|pages?|site|platform|system|pdf)\b/i, question: 'What should the final deliverables be?' },
+  { id: 'features', label: 'Features', pattern: /\b(?:(?:csv|pdf|json|excel|xlsx)\s+(?:export|download|import)|appointment\s+(?:booking|reminders?|calendar)|(?:automatic|automated|email|sms)\s+(?:reminders?|notifications?)|(?:contact|enquiry|inquiry|booking)\s+form|features?|search(?:ing)?|book(?:ing)?|calendar(?:s)?|reminders?|notifications?|schedul(?:e|ing)|upload(?:ing)?|download(?:ing)?|filter(?:ing)?|catalog|menu|export(?:ing)?|track(?:ing)?|edit(?:ing)?|checkout|register)\b/i, question: 'Which features are required for the first version?' },
+  { id: 'constraints', label: 'Constraints', pattern: /\b(?:budget|responsive|mobile|desktop|accessible|accessibility|screen readers?|keyboard navigation|only|limit|browsers?|language|framework|hosting|cost)\b|[$€£₹]\s*\d[\d,]*(?:\.\d{2})?|\b\d[\d,]*(?:\.\d{2})?\s*(?:euros?|dollars?|pounds?|rupees?|USD|EUR|GBP|INR)\b/i, question: 'Are there budget, platform or accessibility constraints?' },
+  { id: 'deadline', label: 'Timeline', pattern: /\b(deadline|due|launch date|asap|quickly|soon|by\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|\d)|\d+\s*(?:days?|weeks?|months?))\b/i, question: 'What is the target delivery date and are there milestones?' },
+  { id: 'content', label: 'Content and assets', pattern: /\b(content|copy|copywriting|text|images?|photos?|logo|assets?|branding|brand guidelines)\b/i, question: 'Who will supply the text, images and brand assets?' },
+  { id: 'responsibilities', label: 'Responsibilities', pattern: /\b(client|designer|developer|team|we|you)\s+(?:will|shall|must|needs? to|is required to|might|could|may|provides?|supplies?|is responsible|to provide)\b|\b(client|designer|developer|team)\s+approves?\b|\bprovided by\b|\bwho\s+(?:will|shall|supplies|provides)\b|\b(?:might|may|could|will|shall)\s+(?:provide|supply|create|write|deliver|approve)\b/i, question: 'Who owns approvals, content and other project tasks?' },
+  { id: 'acceptance', label: 'Definition of done', pattern: /\b(acceptance|done when|complete when|sign.off|approved when|success criteria|passes? when)\b/i, question: 'How will the client decide the work is complete?' }
+];
+
+const VAGUE = /\b(modern|simple|quickly|asap|soon|nice|beautiful|clean|intuitive|user.friendly|fast|easy|professional|flexible|robust|high.quality|roughly|approximately|as needed)\b/gi;
+const NEGATION = /\b(no|not|without|exclude|excluding|don't|do not|won't|optional|out of scope)\b/i;
+const UNCERTAIN = /\b(maybe|might|perhaps|possibly|could|unless|if|provided that|subject to|depending on|etc|some|should|would be nice|being considered|under discussion|undecided|unconfirmed|unspecified|tbd|to be confirmed|not decided|may (?:need|change|be|provide|require|include|add|build|have|launch|deliver))\b/i;
+const VAGUE_TIME = /\b(asap|quickly|soon|later|roughly|approximately|undecided|unconfirmed|unspecified|tbd|to be confirmed|not decided)\b/i;
+const TIME_VALUE = /\b(?:\d{4}-\d{2}-\d{2}|(?:january|february|march|april|may|june|july|august|september|october|november|december)(?:\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?|\s+\d{4})?|\d{1,2}\s+(?:january|february|march|april|may|june|july|august|september|october|november|december)(?:\s+\d{4})?|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d+\s*(?:days?|weeks?|months?))\b/i;
+const EXCLUSION = /\b(?:do not|don't|must not|will not)\s+(?:include|add|require|support|build|use|offer)\b|\b(?:exclude|excluding|without|no|not|instead of)\s+(?:(?:a|an|the)\s+)?(?:search|filter|book|appointment|contact|enquiry|inquiry|menu|catalog|upload|download|export|track|edit|checkout|register)\w*/i;
+const REMOVAL = /^\s*(?:(?:actually|please|correction)[,\s]+)?(?:remove|drop|omit|replace|swap)\b/i;
+const CORRECTION = /\b(?:actually|correction|instead|revised|no longer|again|reinstate|restore)\b/i;
+const OPTIONAL = /\b(?:optional|nice to have|if time permits|if possible)\b/i;
+const REJECTED_REFERENCE = /\b(?:decided against|ruled out|rejected|no longer need(?:s)?)\s+(?:it|that|this|the feature)\b/i;
+
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+
+// Compare date components so an omitted year does not contradict a full date.
+function dateParts(quote) {
+  const values = [...quote.matchAll(new RegExp(TIME_VALUE.source, 'gi'))].map(m => m[0].toLowerCase());
+  const text = values.find(value => !WEEKDAYS.includes(value)) || values[0];
+  if (!text) return null;
+  const iso = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (iso) return { year: +iso[1], month: +iso[2], day: +iso[3] };
+  const words = text.split(/[\s,]+/).filter(Boolean);
+  const monthIndex = words.findIndex(w => MONTHS.includes(w));
+  if (monthIndex !== -1) {
+    const day = words.find(w => /^\d{1,2}(?:st|nd|rd|th)?$/.test(w));
+    const year = words.find(w => /^\d{4}$/.test(w));
+    return { month: MONTHS.indexOf(words[monthIndex]) + 1, ...(day ? { day: parseInt(day, 10) } : {}), ...(year ? { year: +year } : {}) };
+  }
+  if (WEEKDAYS.includes(text)) return { weekday: WEEKDAYS.indexOf(text) };
+  const duration = text.match(/^(\d+)\s*(days?|weeks?|months?)$/);
+  return duration ? { amount: +duration[1], unit: duration[2].replace(/s$/, '') } : null;
+}
+
+function validCalendarDate(quote) {
+  const parts = dateParts(quote);
+  if (!parts || !('month' in parts)) return true;
+  const { year = 2000, month, day = 1 } = parts;
+  if (year < 1 || month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const date = new Date(0);
+  date.setUTCFullYear(year, month - 1, day);
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return false;
+  const weekday = quote.toLowerCase().match(/\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/)?.[1];
+  return !weekday || !parts.year || !parts.day || WEEKDAYS.indexOf(weekday) === date.getUTCDay();
+}
+
+function datesComparable(a, b) {
+  if (!a || !b) return false;
+  if ('weekday' in a && b.year && b.month && b.day) return true;
+  if ('weekday' in b && a.year && a.month && a.day) return true;
+  return Object.keys(a).some(key => key in b);
+}
+
+function datesConflict(a, b) {
+  if (!a || !b) return false;
+  if ('weekday' in a && b.year && b.month && b.day) return a.weekday !== new Date(Date.UTC(b.year, b.month - 1, b.day)).getUTCDay();
+  if ('weekday' in b && a.year && a.month && a.day) return datesConflict(b, a);
+  const shared = Object.keys(a).filter(key => key in b);
+  return !datesComparable(a, b) || shared.some(key => a[key] !== b[key]);
+}
+
+function timelineKind(quote) {
+  const clean = quote.replace(/^\s*(?:(?:actually|correction|instead|revised|update|updated)[,:\s]+)+/i, '');
+  if (/^(?:the |our |project |final )?deadline\b/i.test(clean)) return 'deadline';
+  if (/^(?:the |our |project |planned )?launch date\b/i.test(clean)) return 'launch date';
+  return null;
+}
+
+function datePrecision(parts) {
+  return parts ? Object.keys(parts).length : 0;
+}
+
+function phaseOf(quote) {
+  const match = quote.match(/\b(?:phase|release|version|iteration)\s*(one|two|three|first|second|third|\d+)\b|\b(first|second|third)\s+(?:phase|release|version|iteration)\b/i);
+  if (!match) return '1';
+  const value = (match[1] || match[2]).toLowerCase();
+  return ({ one: '1', first: '1', two: '2', second: '2', three: '3', third: '3' })[value] || value;
+}
+
+function segments(text) {
+  const parts = [];
+  const re = /[^\n;]+?(?:[.!?](?=\s|$)|;|(?=\n|$))/g;
+  for (const match of text.matchAll(re)) {
+    // Separate independent clauses so uncertainty in one does not taint another.
+    const boundary = /,\s*(?=(?:include|add|exclude|excluding|remove|drop|omit|not|do not|don't|use)\b)|(?:,\s*|\s+)(?:but|and|while)\s+(?=(?:(?:the\s+)?(?:client|designer|developer|team|deadline|budget|delivery|launch|users|customers|we)\b|(?:include|add|exclude|provide|remove|drop|omit|might|may|could|will|should|not|do not|don't)\b))|\s+(?=with\s+|excluding\s+|without\s+)/gi;
+    let cursor = 0;
+    const ranges = [];
+    for (const split of match[0].matchAll(boundary)) {
+      if (/^\s+$/.test(split[0]) && /^with\s+/i.test(match[0].slice(split.index + split[0].length))
+        && !/^\s*(?:(?:actually|please)[,\s]+)?(?:replace|swap)\b/i.test(match[0])) continue;
+      if (/^\s*(?:actually|correction|instead|update|revised)\s*$/i.test(match[0].slice(cursor, split.index))) continue;
+      ranges.push([cursor, split.index]);
+      cursor = split.index + split[0].length;
+    }
+    ranges.push([cursor, match[0].length]);
+    for (const [from, to] of ranges) {
+      const raw = match[0].slice(from, to);
+      const quote = raw.trim();
+      if (!quote) continue;
+      const start = match.index + from + raw.indexOf(quote);
+      parts.push({ quote, start, end: start + quote.length });
+    }
+  }
+  return parts;
+}
+
+// Keep the words following each feature, such as "by product name", while
+// separating adjacent features. The full original clause remains the evidence.
+function featureParts(quote, pattern) {
+  const matches = [...quote.matchAll(new RegExp(pattern.source, 'gi'))];
+  return matches.map((match, index) => {
+    const start = match.index;
+    const tail = quote.slice(start + match[0].length, matches[index + 1]?.index ?? quote.length);
+    let detail = tail.split(/[,;.!?]|\s+(?=(?:by|before|on)\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d))/i)[0];
+    if (matches[index + 1]) detail = detail.replace(/\s*(?:,?\s*\b(?:and|or|but|with)\s*)$/i, '');
+    if (!/^\s*(?:by|for|of|from|to)\s+/i.test(detail)) detail = detail.split(/\s+and\s+/i)[0];
+    detail = detail.trim();
+    const value = cleanQualifiers((match[0] + (detail ? ' ' + detail : '')).trim());
+    const term = match[0].toLowerCase();
+    const key = /^(?:appointment booking|booking form|booking|book)$/.test(term) ? 'book'
+      : /reminders?$/.test(term) ? 'reminder'
+      : /notifications?$/.test(term) ? 'notification'
+      : /calendar$/.test(term) ? 'calendar'
+      : term.replace(/ing$/, '').replace(/s$/, '');
+    return { value, key };
+  });
+}
+
+function cleanQualifiers(quote) {
+  return quote.replace(VAGUE, '').replace(/\s+([,.!?;])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+}
+
+// Capture unfamiliar items in explicit feature lists for human review.
+// A recognized qualifier such as "by name and SKU" stays with its feature.
+function unfamiliarFeatures(quote) {
+  const intro = /\b(?:include|includes|including|with)\s+/i.exec(quote);
+  if (!intro) return [];
+  if (/^with/i.test(intro[0]) && !FIELDS[0].pattern.test(quote.slice(0, intro.index))) return [];
+  if (/^including/i.test(intro[0]) && !FIELDS[0].pattern.test(quote.slice(0, intro.index))) return [];
+  const list = quote.slice(intro.index + intro[0].length).replace(/[.!?]+$/, '');
+  const parts = list.split(/,|\s+(?:and|or)\s+/i);
+  const result = [];
+  let qualifier = false;
+  for (let raw of parts) {
+    raw = raw.trim().replace(/^(?:a|an|the)\s+/i, '').replace(/\s+again$/i, '').replace(/\s+(?:in|for)\s+(?:phase|release|version|iteration)\s+\w+$/i, '').trim();
+    if (!raw) continue;
+    if (FIELDS[1].pattern.test(raw)) {
+      qualifier = /\bby\s+/i.test(raw);
+      continue;
+    }
+    if (qualifier && !/,/.test(list)) continue;
+    qualifier = false;
+    if (/^[\p{L}\p{N}][\p{L}\p{N} -]{2,70}$/u.test(raw)
+      && !/\b(?:client|photos?|logo|content|budget|deadline|hosting|cost|must|will|should|not)\b/i.test(raw)) result.push(raw);
+  }
+  return result;
+}
+
+function featureScopeKey(feature, phase) {
+  const qualifier = feature.value.match(/\bby\s+(.+?)(?=\s+(?:in|for)\s+(?:phase|release|version|iteration)\b|[.!?]|$)/i);
+  return feature.key + (qualifier ? '|by-' + qualifier[1].trim().toLowerCase() : '') + '|phase-' + phase;
+}
+
+function deliverableText(quote) {
+  // Keep the deliverable description separate from feature instructions.
+  for (const match of quote.matchAll(/\s+(?:with|including|that supports|which includes)\s+/gi)) {
+    if (FIELDS.find(f => f.id === 'features').pattern.test(quote.slice(match.index + match[0].length))
+      || unfamiliarFeatures(quote).length)
+      return quote.slice(0, match.index).trim();
+  }
+  return quote;
+}
+
+function analyze(input) {
+  const source = String(input || '').trim();
+  if (!source) return { source, findings: [], brief: {}, checklist: [], questions: [] };
+  const findings = [];
+  const observed = new Set();
+  let index = 0;
+  let previousFeatures = [];
+  for (const part of segments(source)) {
+    const firstFinding = findings.length;
+    const subjectRequirement = /^\s*(?:the|our|this)\s+(?:site|website|app|application|platform|system)\s+(?:must|should|will|needs? to|has to)\b/i.test(part.quote);
+    const matching = FIELDS.filter(field => field.pattern.test(part.quote)
+      && !(field.id === 'deliverables' && subjectRequirement));
+    const exclusionOnly = /^\s*(?:excluding|without|except)\s+\S/i.test(part.quote);
+    if (exclusionOnly && !matching.some(f => f.id === 'features') && !matching.some(f => f.id === 'constraints'))
+      matching.push(FIELDS.find(f => f.id === 'constraints'));
+    const vague = [...part.quote.matchAll(VAGUE)].map(m => m[0]);
+    const uncertain = UNCERTAIN.test(part.quote) || /\?$/.test(part.quote);
+    const removal = REMOVAL.test(part.quote);
+    const negated = NEGATION.test(part.quote) || removal || /^\s*instead of\b/i.test(part.quote);
+    for (const field of matching) {
+      const vagueDetail = vague.length > 0 && (['responsibilities', 'content', 'acceptance'].includes(field.id)
+        || (field.id === 'constraints' && /\b(?:roughly|approximately|around|about)\b/i.test(part.quote)));
+      const alternatives = field.id === 'deadline' && /\b(?:or|either|between)\b/i.test(part.quote);
+      const vagueTime = field.id === 'deadline' && (VAGUE_TIME.test(part.quote) || !TIME_VALUE.test(part.quote) || alternatives);
+      const invalidDate = field.id === 'deadline' && !validCalendarDate(part.quote);
+      const explicitExclusion = field.id === 'constraints' && exclusionOnly && !uncertain;
+      const status = explicitExclusion ? 'Confirmed' : uncertain || negated || vagueDetail || vagueTime || invalidDate ? 'Unclear' : 'Confirmed';
+      const note = invalidDate ? 'This calendar date or weekday is invalid. Confirm the intended date.' : explicitExclusion ? 'Explicit exclusion or cost limitation.' : alternatives ? 'Several dates or durations are offered. Ask which applies.' : negated ? 'Check the exclusion or negative wording before including it.' : uncertain ? 'The wording is tentative.' : vagueTime ? 'A concrete date or duration has not been established.' : vagueDetail ? 'Clarify the qualitative wording before treating this detail as confirmed.' : 'Explicitly stated in the request.';
+      const match = part.quote.match(field.pattern);
+      let value = vague.length && !uncertain && !negated ? cleanQualifiers(part.quote) : part.quote;
+      if (field.id === 'deliverables') value = deliverableText(value);
+      if (field.id === 'features') {
+        const excluded = negated && (EXCLUSION.test(part.quote) || removal) && !uncertain;
+        const parts = featureParts(part.quote, field.pattern);
+        for (const feature of parts.filter(f => f.key !== 'feature' || parts.length === 1)) {
+          const generic = feature.key === 'feature';
+          const phase = phaseOf(part.quote);
+          const scopeKey = featureScopeKey(feature, phase);
+          findings.push({ id: 'f' + (++index), field: field.id, label: field.label, status: generic ? 'Unclear' : status, quote: part.quote,
+            value: feature.value, featureKey: feature.key, phase, scopeKey, excluded, optional: OPTIONAL.test(part.quote),
+            correction: CORRECTION.test(part.quote) || removal, start: part.start, end: part.end,
+            note: generic ? 'Specific features have not been named.' : note });
+          if (excluded) {
+            findings.push({ id: 'f' + (++index), field: 'constraints', label: 'Scope exclusion',
+              status: 'Confirmed', quote: part.quote, value: part.quote, featureKey: feature.key, phase, scopeKey,
+              excluded: true, correction: CORRECTION.test(part.quote) || removal, start: part.start, end: part.end, note: 'Explicitly excluded from scope.' });
+            observed.add('constraints');
+          }
+        }
+      } else {
+        findings.push({ id: 'f' + (++index), field: field.id, label: field.label, status, quote: part.quote, value, invalidDate, start: part.start, end: part.end, note });
+      }
+      observed.add(field.id);
+    }
+    for (const value of unfamiliarFeatures(part.quote)) {
+      const phase = phaseOf(part.quote);
+      const featureKey = value.toLowerCase();
+      const scopeKey = featureKey + '|phase-' + phase;
+      const excluded = /^\s*(?:do not|don't|must not|will not)\s+(?:include|add|support|build)\b/i.test(part.quote);
+      if (excluded) {
+        findings.push({ id: 'f' + (++index), field: 'constraints', label: 'Scope exclusion',
+          status: uncertain ? 'Unclear' : 'Confirmed', quote: part.quote, value: 'Exclude ' + value,
+          featureKey, phase, scopeKey, excluded: true, start: part.start, end: part.end,
+          note: 'Explicitly excluded from scope.' });
+        observed.add('constraints');
+        continue;
+      }
+      findings.push({ id: 'f' + (++index), field: 'features', label: 'Unrecognized feature',
+        status: 'Unclear', quote: part.quote, value, featureKey, phase, scopeKey,
+        correction: CORRECTION.test(part.quote), start: part.start, end: part.end,
+        note: 'This may be a feature. Confirm its meaning and priority with the client.' });
+      observed.add('features');
+    }
+    const removalTarget = part.quote.match(/^\s*(?:(?:actually|please|correction)[,\s]+)?(?:remove|drop|omit|exclude)\s+(?:(?:the|a|an)\s+)?(.+?)[.!?]?$/i);
+    if (removalTarget) {
+      const target = removalTarget[1].trim().toLowerCase();
+      const prior = findings.find(f => f.label === 'Unrecognized feature' && f.value.toLowerCase() === target && !f.superseded);
+      if (prior) {
+        findings.push({ id: 'f' + (++index), field: 'constraints', label: 'Scope exclusion',
+          status: 'Confirmed', quote: part.quote, value: 'Exclude ' + prior.value,
+          featureKey: prior.featureKey, phase: prior.phase, scopeKey: prior.scopeKey,
+          excluded: true, correction: true, start: part.start, end: part.end,
+          note: 'A later instruction removes this feature.' });
+        observed.add('constraints');
+      }
+    }
+    if (REJECTED_REFERENCE.test(part.quote) && previousFeatures.length) {
+      const unique = [...new Map(previousFeatures.map(f => [f.scopeKey, f])).values()];
+      if (unique.length === 1) {
+        const prior = unique[0];
+        const value = 'Exclude ' + prior.featureKey;
+        const common = { quote: part.quote, contextQuote: prior.quote, start: part.start, end: part.end,
+          featureKey: prior.featureKey, phase: prior.phase, scopeKey: prior.scopeKey, excluded: true, correction: true };
+        findings.push({ ...common, id: 'f' + (++index), field: 'features', label: 'Features', status: 'Unclear', value,
+          note: 'The later reference appears to reject the preceding feature.' });
+        findings.push({ ...common, id: 'f' + (++index), field: 'constraints', label: 'Scope exclusion', status: 'Confirmed', value,
+          note: 'Resolved “it” to the preceding feature. Review the source context.' });
+        observed.add('features'); observed.add('constraints');
+      } else {
+        for (const prior of unique) {
+          prior.status = 'Unclear'; prior.conflict = true; prior.conflictType = 'reference';
+          prior.note = 'The later reference could refer to more than one feature.';
+        }
+      }
+    }
+    if (vague.length) {
+      findings.push({ id: 'f' + (++index), field: matching[0]?.id || 'clarification', label: 'Vague wording', status: 'Unclear', quote: part.quote, start: part.start, end: part.end, note: 'Clarify: ' + [...new Set(vague)].join(', ') });
+    }
+    previousFeatures = findings.slice(firstFinding).filter(f => f.field === 'features' && !f.excluded && f.featureKey);
+  }
+  // Explicit later corrections supersede earlier instructions for the same feature.
+  const featureKeys = new Set(findings.filter(f => f.scopeKey).map(f => f.scopeKey));
+  for (const key of featureKeys) {
+    const related = findings.filter(f => f.scopeKey === key);
+    const correction = related.filter(f => f.correction).sort((a, b) => b.start - a.start)[0];
+    if (!correction) continue;
+    for (const finding of related.filter(f => f.start < correction.start)) {
+      finding.status = 'Unclear';
+      finding.superseded = true;
+      finding.note = 'Superseded by a later explicit correction.';
+    }
+  }
+  // Do not put mutually contradictory instructions into the confirmed draft.
+  const excludedKeys = new Set(findings.filter(f => f.excluded && !f.superseded).map(f => f.scopeKey));
+  const optionalKeys = new Set(findings.filter(f => f.optional && !f.superseded).map(f => f.scopeKey));
+  const includedKeys = new Set(findings.filter(f => f.field === 'features' && !f.excluded && !f.superseded && f.status === 'Confirmed').map(f => f.scopeKey));
+  for (const finding of findings) {
+    if (!finding.superseded && finding.scopeKey && (excludedKeys.has(finding.scopeKey) || optionalKeys.has(finding.scopeKey)) && includedKeys.has(finding.scopeKey)) {
+      finding.status = 'Unclear';
+      finding.note = optionalKeys.has(finding.scopeKey)
+        ? 'The feature is described as both optional and required. Confirm its priority.'
+        : 'Conflicting inclusion and exclusion. Ask the client which instruction takes precedence.';
+      finding.conflict = true;
+      if (optionalKeys.has(finding.scopeKey)) finding.conflictType = 'optional';
+    }
+  }
+  // A list of criteria can overlap a narrower exclusion even when its
+  // complete qualifier differs. Keep the combined item out of the draft.
+  const qualifiedExclusions = findings.filter(f => f.field === 'features' && f.excluded && !f.superseded);
+  for (const finding of findings.filter(f => f.field === 'features' && f.status === 'Confirmed' && !f.superseded)) {
+    const criteria = finding.value.match(/\bby\s+(.+?)(?=\s+(?:in|for)\s+(?:phase|release|version|iteration)\b|[.!?]|$)/i)?.[1]
+      .toLowerCase().split(/\s+and\s+|,\s*/).map(s => s.trim());
+    const overlap = qualifiedExclusions.some(excluded => {
+      if (excluded.featureKey !== finding.featureKey || excluded.phase !== finding.phase) return false;
+      const excludedCriteria = excluded.value.match(/\bby\s+(.+?)(?=[.!?]|$)/i)?.[1].toLowerCase().trim();
+      return !excludedCriteria || criteria?.includes(excludedCriteria);
+    });
+    if (overlap) {
+      finding.status = 'Unclear';
+      finding.conflict = true;
+      finding.note = 'Part of this feature overlaps an exclusion. Confirm the remaining criteria.';
+    }
+  }
+  for (const kind of ['deadline', 'launch date']) {
+    const statements = findings.filter(f => f.field === 'deadline' && (f.status === 'Confirmed' || f.invalidDate) && timelineKind(f.quote) === kind);
+    const correction = statements.filter(f => /^\s*(?:actually|correction|instead|revised|update|updated)\b/i.test(f.quote)
+      || /\b(?:date|deadline)\s+(?:is now|has (?:been )?(?:changed|moved|revised)|was (?:changed|moved|revised))\b/i.test(f.quote))
+      .at(-1);
+    if (correction) {
+      for (const finding of statements.filter(f => f.start < correction.start)) {
+        finding.status = 'Unclear';
+        finding.superseded = true;
+        finding.note = 'Superseded by a later explicit date correction.';
+      }
+    }
+    const current = statements.filter(f => !f.superseded && f.status === 'Confirmed');
+    const parts = current.map(f => dateParts(f.quote));
+    const conflict = parts.some((a, i) => parts.slice(i + 1).some(b => datesConflict(a, b)));
+    const precisionIssue = parts.some((a, i) => parts.slice(i + 1).some(b => a && b && !datesComparable(a, b)));
+    if (conflict) {
+      for (const finding of current) {
+        finding.status = 'Unclear';
+        finding.conflict = true;
+        finding.conflictType = precisionIssue ? 'date precision' : kind;
+        finding.note = precisionIssue ? 'The date descriptions cannot be reconciled without more detail.'
+          : 'Different dates are stated for the ' + kind + '. Confirm which date applies.';
+      }
+    } else {
+      // Prefer the most complete statement when another gives the same date.
+      for (let i = 0; i < current.length; i++) {
+        const a = parts[i];
+        if (!a) continue;
+        const better = parts.findIndex((b, j) => b && j !== i
+          && Object.keys(a).every(key => a[key] === b[key])
+          && (datePrecision(b) > datePrecision(a) || (datePrecision(b) === datePrecision(a) && j > i)));
+        if (better !== -1) {
+          current[i].status = 'Unclear';
+          current[i].superseded = true;
+          current[i].note = 'The same date is stated elsewhere with equal or greater detail.';
+        }
+      }
+    }
+  }
+  // Hosting included in a budget and paid separately by the client needs
+  // clarification about what the quoted amount covers.
+  const hostingBudget = findings.filter(f => f.field === 'constraints' && f.status === 'Confirmed'
+    && /\b(?:budget|cost|limit|[$€£₹])/.test(f.quote.toLowerCase())
+    && /\b(?:including|includes?|inclusive of)\s+hosting\b/i.test(f.quote));
+  const clientHosting = findings.filter(f => f.field === 'constraints' && f.status === 'Confirmed'
+    && /\bclient\s+(?:will\s+)?(?:pays?|covers?|funds?|is paying for)\s+(?:for\s+)?hosting\b/i.test(f.quote));
+  if (hostingBudget.length && clientHosting.length) {
+    for (const finding of [...hostingBudget, ...clientHosting]) {
+      finding.status = 'Unclear';
+      finding.conflict = true;
+      finding.conflictType = 'cost';
+      finding.note = 'Clarify whether client-paid hosting is included in the quoted budget.';
+    }
+  }
+  for (const field of FIELDS) {
+    if (!observed.has(field.id)) findings.push({ id: 'f' + (++index), field: field.id, label: field.label, status: 'Missing', quote: '', note: 'No detail found for this area.' });
+  }
+  return { source, findings, ...derive(findings) };
+}
+
+function derive(findings) {
+  const brief = {};
+  for (const field of FIELDS) {
+    const confirmed = [...new Set(findings.filter(f => f.field === field.id && f.status === 'Confirmed').map(f => f.value || f.quote || f.note))];
+    brief[field.id] = confirmed.length ? (field.id === 'features' ? confirmed.join('; ')
+      : confirmed.map((value, index) => index < confirmed.length - 1 && !/[.!?]$/.test(value) ? value + '.' : value).join(' ')) : 'To be confirmed';
+  }
+  const checklist = [...new Map(findings.filter(f => f.status === 'Confirmed' && ['deliverables', 'features', 'acceptance'].includes(f.field)).map(f => {
+    const text = f.value || f.quote || f.note;
+    return [text, { key: text, text, done: false }];
+  })).values()];
+  const questions = [];
+  const pending = new Set(findings.filter(f => f.status !== 'Confirmed' && !f.superseded
+    && !(f.excluded && !f.conflict)
+    && f.label !== 'Unrecognized feature'
+    && !(f.field === 'features' && f.phase && f.phase !== '1')).map(f => f.field));
+  const priority = ['deliverables', 'features', 'acceptance', 'deadline', 'responsibilities', 'content', 'constraints'];
+  const questionedExcerpts = new Set();
+  for (const id of priority) {
+    const field = FIELDS.find(f => f.id === id);
+    if (pending.has(id)) {
+      const unclear = findings.find(f => f.field === id && f.status === 'Unclear' && f.label !== 'Vague wording' && f.quote);
+      const excerpt = unclear ? unclear.quote.slice(0, 110) + (unclear.quote.length > 110 ? '…' : '') : '';
+      if (excerpt && questionedExcerpts.has(excerpt)) continue;
+      if (excerpt) questionedExcerpts.add(excerpt);
+      questions.push({ text: field.question + (excerpt ? ' Please clarify “' + excerpt + '”' + (/[.!?]$/.test(excerpt) ? '' : '.') : ''), selected: true });
+    }
+  }
+  const laterPhases = new Map(findings.filter(f => f.field === 'features' && f.phase && f.phase !== '1'
+    && f.status === 'Unclear' && !f.superseded && !f.conflict).map(f => [f.scopeKey, f]));
+  for (const f of laterPhases.values()) {
+    questions.push({ text: 'Should “' + f.featureKey + '” be included in phase ' + f.phase + '?', selected: true });
+  }
+  const unfamiliar = new Map(findings.filter(f => f.label === 'Unrecognized feature' && f.status === 'Unclear' && !f.superseded)
+    .map(f => [f.scopeKey, f]));
+  questions.unshift(...[...unfamiliar.values()].map(f => ({
+    text: 'What should “' + f.value + '” do, and is it required for phase ' + f.phase + '?', selected: true
+  })));
+  const vague = findings.find(f => f.label === 'Vague wording' && f.status === 'Unclear');
+  if (vague) questions.splice(Math.min(2, questions.length), 0, { text: 'What measurable criteria should replace the vague wording in “' + vague.quote.slice(0, 110) + (vague.quote.length > 110 ? '…' : '') + '”?', selected: true });
+  const conflict = findings.find(f => f.conflict);
+  if (conflict) questions.unshift({ text: conflict.conflictType === 'date precision'
+    ? 'What is the full date? The current date descriptions cannot be compared.'
+    : conflict.field === 'deadline'
+    ? 'The request gives different ' + (conflict.conflictType === 'launch date' ? 'launch dates' : 'project deadlines') + '. Which date should we use?'
+    : conflict.conflictType === 'cost'
+      ? 'Does the quoted budget include hosting paid for by the client?'
+    : conflict.conflictType === 'reference'
+      ? 'Which feature does the later decision refer to?'
+    : conflict.conflictType === 'optional'
+      ? 'Is “' + conflict.featureKey + '” required for the first release or optional?'
+    : 'The request contains conflicting instructions about “' + conflict.featureKey + '”. Should this feature be included or excluded?', selected: true });
+  if (findings.some(f => f.invalidDate && !f.superseded)) {
+    questions.unshift({ text: 'What is the intended calendar date? One date or weekday is invalid.', selected: true });
+  }
+  for (const question of questions) question.key = question.text;
+  return { brief, checklist, questions };
+}
+
+function exportText(state) {
+  return ['BRIEFREADY — PROJECT BRIEF', '', 'Original request', state.source, '', 'Project brief', ...FIELDS.map(f => f.label + ': ' + (state.brief[f.id] || 'To be confirmed')), '', 'Deliverables checklist', ...(state.checklist.length ? state.checklist.map(c => '[' + (c.done ? 'x' : ' ') + '] ' + c.text) : ['To be confirmed']), '', 'Client questions', ...(state.questions.filter(q => q.selected).map((q, i) => (i + 1) + '. ' + q.text)), '', 'Review notes', ...state.findings.filter(f => f.status !== 'Confirmed').map(f => f.status + ' — ' + f.label + (f.quote ? ': “' + f.quote + '”' : ''))].join('\n');
+}
+
+
+
+const $ = id => document.getElementById(id);
+const EXAMPLE = 'Build a modern website for our bakery quickly. Include a menu and an enquiry form. The client will provide the logo and photos. We need it by Friday. It must work on mobile.';
+let state = null;
+let activeTab = 'findings';
+let filter = 'All';
+let edited = false;
+let pendingAction = null;
+let toastTimer;
+const editedFields = new Set();
+const removedItems = new Set();
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function notify(message) {
+  $('toast').textContent = message;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3000);
+}
+function count() {
+  $('count').textContent = $('request').value.length.toLocaleString() + ' characters';
+  $('analyze').disabled = !$('request').value.trim();
+  if (state && $('request').value.trim() !== state.source) {
+    $('count').textContent += ' · Review changes to update results';
+  }
+}
+function confirmReplace(action) {
+  pendingAction = action;
+  $('confirmDialog').showModal();
+}
+function review() {
+  const source = $('request').value.trim();
+  if (!source) return;
+  const apply = () => {
+    state = analyze(source);
+    edited = false;
+    editedFields.clear();
+    removedItems.clear();
+    activeTab = 'findings';
+    filter = 'All';
+    $('preview').hidden = true;
+    render();
+    count();
+    notify('Review is ready');
+  };
+  if (edited) confirmReplace(apply); else apply();
+}
+function reset(source) {
+  const apply = () => {
+    $('request').value = source;
+    state = null;
+    edited = false;
+    editedFields.clear();
+    removedItems.clear();
+    $('preview').hidden = true;
+    activeTab = 'findings';
+    filter = 'All';
+    if (source) {
+      state = analyze(source);
+    }
+    count();
+    render();
+    if (!source) $('request').focus();
+  };
+  if (edited || ($('request').value.trim() && !state)) confirmReplace(apply);
+  else apply();
+}
+function markEdited() { edited = true; }
+function renderSummary() {
+  const box = $('summary');
+  box.replaceChildren();
+  for (const status of ['Confirmed', 'Unclear', 'Missing']) {
+    const stat = el('div', 'stat ' + status.toLowerCase());
+    stat.append(el('strong', '', String(state?.findings.filter(f => f.status === status).length || 0)), el('span', '', status));
+    box.append(stat);
+  }
+}
+function render() {
+  renderSummary();
+  $('copy').disabled = !state;
+  for (const tab of document.querySelectorAll('[data-tab]')) {
+    tab.setAttribute('aria-selected', String(tab.dataset.tab === activeTab));
+    tab.tabIndex = tab.dataset.tab === activeTab ? 0 : -1;
+  }
+  $('content').setAttribute('aria-labelledby', 'tab-' + activeTab);
+  $('content').replaceChildren();
+  if (!state) {
+    $('content').append(el('p', 'empty', 'Paste a request and select Review request to create your first brief.'));
+    return;
+  }
+  ({ findings: renderFindings, brief: renderBrief, checklist: renderChecklist, questions: renderQuestions })[activeTab]();
+}
+function renderFindings() {
+  const content = $('content');
+  content.append(el('p', 'content-note', 'Review each finding against the original wording. Change its label if needed.'));
+  const filters = el('div', 'filters');
+  for (const name of ['All', 'Confirmed', 'Unclear', 'Missing']) {
+    const button = el('button', 'filter', name);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(filter === name));
+    button.onclick = () => { filter = name; render(); };
+    filters.append(button);
+  }
+  content.append(filters);
+  const findings = state.findings.filter(f => filter === 'All' || f.status === filter);
+  if (!findings.length) content.append(el('p', 'empty', 'No findings in this category.'));
+  for (const finding of findings) {
+    const card = el('article', 'finding');
+    const top = el('div', 'finding-top');
+    top.append(el('span', 'finding-title', finding.label + (finding.phase && finding.phase !== '1' ? ' · Phase ' + finding.phase : '')), el('span', 'badge ' + finding.status.toLowerCase(), finding.status));
+    card.append(top);
+    if (finding.status === 'Confirmed' && finding.value && finding.value !== finding.quote) {
+      card.append(el('p', 'finding-value', 'Draft text: ' + finding.value));
+    }
+    if (finding.quote) card.append(el('p', 'quote', '“' + finding.quote + '”'));
+    if (finding.contextQuote) card.append(el('p', 'finding-note', 'Earlier context: “' + finding.contextQuote + '”'));
+    card.append(el('p', 'finding-note', finding.note));
+    const actions = el('div', 'finding-actions');
+    if (finding.quote) {
+      const view = el('button', 'text-button', 'View source');
+      view.onclick = () => {
+        $('excerpt').textContent = finding.quote;
+        $('preview').hidden = false;
+        if ($('request').value.trim() === state.source) {
+          const offset = $('request').value.indexOf(state.source);
+          $('request').focus();
+          $('request').setSelectionRange(offset + finding.start, offset + finding.end);
+        } else notify('Excerpt shown from the last review');
+      };
+      actions.append(view);
+    }
+    const select = el('select');
+    select.setAttribute('aria-label', 'Review status for ' + finding.label);
+    for (const status of ['Confirmed', 'Unclear', 'Missing']) {
+      const option = el('option', '', status);
+      option.value = status;
+      select.append(option);
+    }
+    select.value = finding.status;
+    select.onchange = () => {
+      finding.status = select.value;
+      finding.note = 'Label reviewed by you.';
+      if (finding.status === 'Confirmed' && !finding.quote) {
+        finding.status = 'Missing';
+        notify('A missing field needs a source or an edited brief.');
+        render();
+        return;
+      }
+      markEdited();
+      const next = derive(state.findings);
+      for (const field of FIELDS) if (!editedFields.has(field.id)) state.brief[field.id] = next.brief[field.id];
+      const previous = new Map(state.checklist.filter(item => item.key).map(item => [item.key, item]));
+      const customItems = state.checklist.filter(item => !item.key);
+      state.checklist = [...next.checklist.filter(item => !removedItems.has(item.key)).map(item => previous.get(item.key) || item), ...customItems];
+      const oldQuestions = new Map(state.questions.filter(q => q.key).map(q => [q.key, q]));
+      const customQuestions = state.questions.filter(q => !q.key);
+      state.questions = [...next.questions.map(q => oldQuestions.get(q.key) || q), ...customQuestions];
+      render();
+      notify('Review label updated');
+    };
+    actions.append(select);
+    card.append(actions);
+    content.append(card);
+  }
+}
+function renderBrief() {
+  const content = $('content');
+  content.append(el('p', 'content-note', 'Edit the draft directly. Unresolved fields remain marked To be confirmed.'));
+  for (const field of FIELDS) {
+    const row = el('div', 'field');
+    const label = el('label', '', field.label);
+    label.htmlFor = 'field-' + field.id;
+    const input = el('textarea');
+    input.id = label.htmlFor;
+    input.value = state.brief[field.id] || '';
+    input.oninput = () => { state.brief[field.id] = input.value; editedFields.add(field.id); markEdited(); };
+    row.append(label, input);
+    content.append(row);
+  }
+  const download = el('button', 'secondary', 'Download as text');
+  download.onclick = () => {
+    const url = URL.createObjectURL(new Blob([exportText(state)], { type: 'text/plain;charset=utf-8' }));
+    const link = el('a');
+    link.href = url;
+    link.download = 'project-brief.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  content.append(download);
+}
+function renderChecklist() {
+  const content = $('content');
+  content.append(el('p', 'content-note', 'Confirmed deliverables and features form the starting checklist.'));
+  if (!state.checklist.length) content.append(el('p', 'empty', 'No confirmed deliverables yet. Add an item or review the findings.'));
+  state.checklist.forEach((item, index) => {
+    const row = el('div', 'item-row');
+    const check = el('input');
+    check.type = 'checkbox';
+    check.checked = item.done;
+    check.setAttribute('aria-label', 'Complete checklist item ' + (index + 1));
+    check.onchange = () => { item.done = check.checked; markEdited(); };
+    const input = el('textarea');
+    input.value = item.text;
+    input.setAttribute('aria-label', 'Checklist item ' + (index + 1));
+    input.oninput = () => { item.text = input.value; markEdited(); };
+    const remove = el('button', 'text-button', 'Remove');
+    remove.onclick = () => { if (item.key) removedItems.add(item.key); state.checklist.splice(index, 1); markEdited(); render(); };
+    row.append(check, input, remove);
+    content.append(row);
+  });
+  const add = el('button', 'secondary', '＋ Add item');
+  add.onclick = () => { state.checklist.push({ text: 'New deliverable', done: false }); markEdited(); render(); };
+  content.append(add);
+}
+function renderQuestions() {
+  const content = $('content');
+  content.append(el('p', 'content-note', 'Select and edit the questions to send to the client. Most important clarifications appear first.'));
+  if (!state.questions.length) content.append(el('p', 'empty', 'No suggested questions. Review the brief for any remaining decisions.'));
+  state.questions.forEach((question, index) => {
+    const row = el('div', 'item-row');
+    const check = el('input');
+    check.type = 'checkbox';
+    check.checked = question.selected;
+    check.setAttribute('aria-label', 'Include question ' + (index + 1));
+    check.onchange = () => { question.selected = check.checked; markEdited(); };
+    const input = el('textarea');
+    input.value = question.text;
+    input.setAttribute('aria-label', 'Question ' + (index + 1));
+    input.oninput = () => { question.text = input.value; markEdited(); };
+    row.append(check, input);
+    content.append(row);
+  });
+  const add = el('button', 'secondary', '＋ Add question');
+  add.onclick = () => { state.questions.push({ text: 'New question', selected: true }); markEdited(); render(); };
+  const copy = el('button', 'primary', 'Copy selected questions');
+  copy.onclick = () => copyText(state.questions.filter(q => q.selected).map((q, i) => (i + 1) + '. ' + q.text).join('\n'));
+  const actions = el('div', 'source-actions');
+  actions.append(add, copy);
+  content.append(actions);
+}
+async function copyText(text) {
+  if (!text) { notify('Nothing selected to copy'); return; }
+  try {
+    await navigator.clipboard.writeText(text);
+    notify('Copied to clipboard');
+  } catch {
+    const temp = el('textarea');
+    temp.value = text;
+    temp.style.position = 'fixed';
+    temp.style.opacity = '0';
+    document.body.append(temp);
+    temp.select();
+    const success = document.execCommand('copy');
+    temp.remove();
+    notify(success ? 'Copied to clipboard' : 'Copy unavailable. Download the text from the Brief tab.');
+  }
+}
+$('request').addEventListener('input', count);
+$('analyze').onclick = review;
+$('newRequest').onclick = () => reset('');
+$('clear').onclick = () => reset('');
+$('example').onclick = () => reset(EXAMPLE);
+$('copy').onclick = () => { if (state) copyText(exportText(state)); };
+$('keep').onclick = () => { pendingAction = null; $('confirmDialog').close(); };
+$('replace').onclick = () => {
+  const action = pendingAction;
+  pendingAction = null;
+  $('confirmDialog').close();
+  if (action) action();
+};
+$('confirmDialog').addEventListener('cancel', () => { pendingAction = null; });
+for (const tab of document.querySelectorAll('[data-tab]')) {
+  tab.onclick = () => { activeTab = tab.dataset.tab; render(); };
+  tab.onkeydown = event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = [...document.querySelectorAll('[data-tab]')];
+    const index = tabs.indexOf(tab);
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+    activeTab = tabs[next].dataset.tab;
+    render();
+    tabs[next].focus();
+  };
+}
+reset(EXAMPLE);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "labeledSuite": {
+    "description": "Synthetic, manually labeled, single-field classification evaluation. Not a real-user accuracy estimate.",
+    "total": 70,
+    "correct": 70,
+    "accuracy": 100,
+    "byField": {
+      "deliverables": {
+        "correct": 10,
+        "total": 10
+      },
+      "features": {
+        "correct": 10,
+        "total": 10
+      },
+      "constraints": {
+        "correct": 10,
+        "total": 10
+      },
+      "deadline": {
+        "correct": 10,
+        "total": 10
+      },
+      "content": {
+        "correct": 10,
+        "total": 10
+      },
+      "responsibilities": {
+        "correct": 10,
+        "total": 10
+      },
+      "acceptance": {
+        "correct": 10,
+        "total": 10
+      }
+    },
+    "errors": []
+  },
+  "challengeSuite": {
+    "description": "Synthetic, manually labeled, single-field classification evaluation. Not a real-user accuracy estimate.",
+    "total": 28,
+    "correct": 28,
+    "accuracy": 100,
+    "byField": {
+      "deliverables": {
+        "correct": 4,
+        "total": 4
+      },
+      "features": {
+        "correct": 4,
+        "total": 4
+      },
+      "constraints": {
+        "correct": 4,
+        "total": 4
+      },
+      "deadline": {
+        "correct": 4,
+        "total": 4
+      },
+      "content": {
+        "correct": 4,
+        "total": 4
+      },
+      "responsibilities": {
+        "correct": 4,
+        "total": 4
+      },
+      "acceptance": {
+        "correct": 4,
+        "total": 4
+      }
+    },
+    "errors": []
+  }
+}

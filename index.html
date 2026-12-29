@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>BriefReady | Project intake workspace</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="BriefReady home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 7h11l5 5v13H8z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 7v6h5M12 17l2.4 2.4 5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>BriefReady</span>
+      </a>
+      <span class="top-divider"></span><span class="workspace-label">Project intake</span>
+      <button class="quiet-button" id="newRequest" type="button"><span aria-hidden="true">＋</span> New request</button>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> INTAKE WORKSPACE</div>
+      <h1>From request to ready brief.</h1>
+      <p>Separate what the client said from what still needs a decision.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel source-panel" aria-labelledby="sourceTitle">
+        <div class="panel-heading">
+          <div class="step-icon" aria-hidden="true">01</div>
+          <div><div class="kicker">INPUT</div><h2 id="sourceTitle">Original request</h2></div>
+        </div>
+        <p class="muted">Paste the client’s message in their own words.</p>
+        <label class="sr-only" for="request">Client project request</label>
+        <textarea id="request" maxlength="20000" spellcheck="true"></textarea>
+        <div class="input-meta"><span id="count">0 characters</span><button id="clear" class="text-button" type="button">Clear</button></div>
+        <div class="source-actions">
+          <button class="primary" id="analyze" type="button">Review request <span aria-hidden="true">→</span></button>
+          <button class="secondary" id="example" type="button">Load example</button>
+        </div>
+        <p class="privacy"><span aria-hidden="true">◉</span> Your request stays in this browser session.</p>
+        <div class="source-preview" id="preview" hidden>
+          <div class="kicker">SOURCE EXCERPT</div>
+          <blockquote id="excerpt"></blockquote>
+        </div>
+      </section>
+      <section class="panel review-panel" aria-labelledby="reviewTitle">
+        <div class="review-heading">
+          <div class="panel-heading"><div class="step-icon" aria-hidden="true">02</div><div><div class="kicker">OUTPUT</div><h2 id="reviewTitle">Brief review</h2></div></div>
+          <button class="secondary compact" id="copy" type="button">Copy brief</button>
+        </div>
+        <div id="summary" class="summary" aria-label="Review summary"></div>
+        <div class="tabs" role="tablist" aria-label="Review sections">
+          <button role="tab" id="tab-findings" aria-controls="content" data-tab="findings" aria-selected="true">Findings</button>
+          <button role="tab" id="tab-brief" aria-controls="content" data-tab="brief" aria-selected="false">Brief</button>
+          <button role="tab" id="tab-checklist" aria-controls="content" data-tab="checklist" aria-selected="false">Checklist</button>
+          <button role="tab" id="tab-questions" aria-controls="content" data-tab="questions" aria-selected="false">Questions</button>
+        </div>
+        <div id="content" role="tabpanel" aria-labelledby="tab-findings"></div>
+      </section>
+    </div>
+    <footer>BriefReady <span>·</span> Evidence-first project intake</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="confirmDialog">
+    <h2>Replace current review?</h2>
+    <p>Your edits will be replaced by the new review.</p>
+    <div class="dialog-actions"><button class="secondary" id="keep" type="button">Cancel</button><button class="primary" id="replace" type="button">Replace review</button></div>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
